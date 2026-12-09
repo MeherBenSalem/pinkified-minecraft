@@ -68,7 +68,8 @@ public class ThemeCard extends AbstractButton {
 
         Font font = Minecraft.getInstance().font;
         Component name = getMessage();
-        int maxW = w - 28;
+        // Leave room for the selected heart at the right edge; longer names scroll instead of being cut off.
+        int maxW = w - 36;
         int textX = x + 24, textY = y + 6;
         if (font.width(name) > maxW) {
             RenderKit.scrollingText(g, font, name, textX, textY - 1, textX + maxW, textY + 9, own.ink);
